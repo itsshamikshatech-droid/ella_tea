@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ella Tea Industry Operations Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav-overlay" aria-hidden="true"></div>
+
+    <aside class="sidebar">
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="brand">
+            <span class="brand-mark">ET</span>
+            <div>
+                <h1 class="industry-name">Ella Tea</h1>
+            </div>
+        </div>
+
+        <nav aria-label="Dashboard sections">
+            <a href="#overview">Overview</a>
+            <a href="#filters">Filters</a>
+            <a href="#charts">Analysis</a>
+            <a href="#records">Daily Records</a>
+            <a href="#alerts">Alerts</a>
+        </nav>
+
+        <div class="side-note">
+            <span>Primary user</span>
+            <strong>Operations Manager</strong>
+            <small>Morning and evening review</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <section class="hero" id="overview">
+            <div>
+                <p class="eyebrow">Standalone dashboard</p>
+                <h2 class="hero-title">
+                    <span class="industry-name">Ella Tea Industry</span>
+                    <span>operations command center</span>
+                </h2>
+                <p class="hero-copy">
+                    Daily production, sales, stock, and package-size demand in one decision-ready view.
+                </p>
+                <div class="hero-insights" aria-label="Survey-based dashboard assumptions">
+                    <span>Daily operational records</span>
+                    <span>5,000 kg green leaf intake</span>
+                    <span>15% tea dust output</span>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <span>Production demand status</span>
+                <strong id="balanceScore">Checking</strong>
+                <p id="balanceText">Production and demand are being calculated.</p>
+            </div>
+        </section>
+
+        <section class="filter-panel" id="filters" aria-label="Dashboard filters">
+            <div>
+                <p class="eyebrow">Filter Panel</p>
+                <h3>Historical analysis controls</h3>
+            </div>
+            <label>
+                Date range
+                <select id="dateRange">
+                    <option value="7" selected>Last 7 days</option>
+                    <option value="14">Last 14 days</option>
+                    <option value="30">Last 30 days</option>
+                </select>
+            </label>
+            <label>
+                Package size
+                <select id="packageFilter">
+                    <option value="All" selected>All packages</option>
+                    <option value="100g">100g retail</option>
+                    <option value="250g">250g family</option>
+                    <option value="500g">500g premium</option>
+                    <option value="1kg">1kg hotel pack</option>
+                    <option value="Bulk">Bulk sacks</option>
+                </select>
+            </label>
+            <div class="freshness">
+                <span>Last updated</span>
+                <strong>29 Apr 2026, 8:45 PM IST</strong>
+            </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key metrics">
+            <article class="kpi-card accent-green">
+                <span>Production</span>
+                <p>Tea dust output</p>
+                <strong id="totalProduction">0 kg</strong>
+                <small id="productionCaption">Selected range total</small>
+            </article>
+            <article class="kpi-card accent-gold">
+                <span>Revenue</span>
+                <p>Sales value</p>
+                <strong id="totalSales">Rs. 0</strong>
+                <small id="salesCaption">Selected range total</small>
+            </article>
+            <article class="kpi-card accent-blue">
+                <span>Sales volume</span>
+                <p>Quantity sold</p>
+                <strong id="quantitySold">0 kg</strong>
+                <small id="soldCaption">Selected range total</small>
+            </article>
+            <article class="kpi-card accent-red">
+                <span>Stock</span>
+                <p>Current stock</p>
+                <strong id="currentStock">0 kg</strong>
+                <small>Latest available stock</small>
+            </article>
+            <article class="kpi-card accent-purple">
+                <span>Efficiency</span>
+                <p>Machine utilization</p>
+                <strong id="machineUtilization">0%</strong>
+                <small id="utilizationCaption">Selected range average</small>
+            </article>
+        </section>
+
+        <section class="dashboard-grid" id="charts">
+            <article class="panel wide">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Supply vs demand</p>
+                        <h3>Production vs Sales Quantity</h3>
+                    </div>
+                    <span class="chip">Supply-demand balance</span>
+                </div>
+                <div class="bar-chart" id="productionSalesChart"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Production consistency</p>
+                        <h3>Production Trend</h3>
+                    </div>
+                    <span class="chip">Last 7 days</span>
+                </div>
+                <svg class="line-chart" id="productionTrend" viewBox="0 0 360 190" role="img" aria-label="Production trend line chart"></svg>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Revenue movement</p>
+                        <h3>Sales Trend</h3>
+                    </div>
+                    <span class="chip">Growth / decline</span>
+                </div>
+                <svg class="line-chart" id="salesTrend" viewBox="0 0 360 190" role="img" aria-label="Sales trend line chart"></svg>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Package demand</p>
+                        <h3>Sales by Package Size</h3>
+                    </div>
+                    <span class="chip" id="topPackage">Top package</span>
+                </div>
+                <div class="donut-wrap">
+                    <div class="donut" id="packageDonut"></div>
+                    <div class="legend" id="packageLegend"></div>
+                </div>
+            </article>
+
+            <article class="panel" id="alerts">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Stock risk watch</p>
+                        <h3>Stock Alerts</h3>
+                    </div>
+                    <span class="chip">Risk watch</span>
+                </div>
+                <div class="alerts-list" id="alertsList"></div>
+            </article>
+        </section>
+
+        <section class="panel records-panel" id="records">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Record-level visibility</p>
+                    <h3>Detailed Production & Sales Records</h3>
+                </div>
+                <span class="chip" id="recordCount">0 records</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Package</th>
+                            <th>Green Leaf (kg)</th>
+                            <th>Production (kg)</th>
+                            <th>Sold (kg)</th>
+                            <th>Sales</th>
+                            <th>Stock (kg)</th>
+                            <th>Machine Util.</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <span>Last updated 29 Apr 2026, 8:45 PM IST</span>
+            <span>Data source: Daily records maintained by the operations manager</span>
+            <span>Historical mock data uses 15% tea dust yield from green leaf intake</span>
+        </footer>
+    </main>
+
+    <script>
+        const dailyRecords = [
+            { date: "2026-03-31", package: "Bulk", greenLeaf: 5000, production: 750, sold: 700, sales: 147000, stock: 670, utilization: 78 },
+            { date: "2026-04-01", package: "100g", greenLeaf: 4600, production: 690, sold: 660, sales: 211200, stock: 700, utilization: 70 },
+            { date: "2026-04-02", package: "250g", greenLeaf: 4800, production: 720, sold: 700, sales: 210000, stock: 720, utilization: 74 },
+            { date: "2026-04-03", package: "500g", greenLeaf: 5100, production: 765, sold: 735, sales: 209475, stock: 750, utilization: 80 },
+            { date: "2026-04-04", package: "1kg", greenLeaf: 5300, production: 795, sold: 760, sales: 197600, stock: 785, utilization: 84 },
+            { date: "2026-04-05", package: "Bulk", greenLeaf: 4950, production: 743, sold: 730, sales: 153300, stock: 798, utilization: 77 },
+            { date: "2026-04-06", package: "100g", greenLeaf: 4700, production: 705, sold: 690, sales: 220800, stock: 813, utilization: 72 },
+            { date: "2026-04-07", package: "250g", greenLeaf: 5050, production: 758, sold: 735, sales: 220500, stock: 836, utilization: 79 },
+            { date: "2026-04-08", package: "500g", greenLeaf: 5200, production: 780, sold: 760, sales: 216600, stock: 856, utilization: 82 },
+            { date: "2026-04-09", package: "1kg", greenLeaf: 5400, production: 810, sold: 800, sales: 208000, stock: 866, utilization: 86 },
+            { date: "2026-04-10", package: "Bulk", greenLeaf: 5000, production: 750, sold: 780, sales: 163800, stock: 836, utilization: 78 },
+            { date: "2026-04-11", package: "100g", greenLeaf: 4650, production: 698, sold: 700, sales: 224000, stock: 834, utilization: 71 },
+            { date: "2026-04-12", package: "250g", greenLeaf: 4900, production: 735, sold: 720, sales: 216000, stock: 849, utilization: 76 },
+            { date: "2026-04-13", package: "500g", greenLeaf: 5150, production: 773, sold: 755, sales: 215175, stock: 867, utilization: 81 },
+            { date: "2026-04-14", package: "1kg", greenLeaf: 5500, production: 825, sold: 820, sales: 213200, stock: 872, utilization: 88 },
+            { date: "2026-04-15", package: "Bulk", greenLeaf: 5250, production: 788, sold: 790, sales: 165900, stock: 870, utilization: 83 },
+            { date: "2026-04-16", package: "100g", greenLeaf: 4750, production: 713, sold: 720, sales: 230400, stock: 863, utilization: 73 },
+            { date: "2026-04-17", package: "250g", greenLeaf: 5000, production: 750, sold: 760, sales: 228000, stock: 853, utilization: 78 },
+            { date: "2026-04-18", package: "500g", greenLeaf: 5350, production: 803, sold: 815, sales: 232275, stock: 841, utilization: 85 },
+            { date: "2026-04-19", package: "1kg", greenLeaf: 5600, production: 840, sold: 850, sales: 221000, stock: 831, utilization: 90 },
+            { date: "2026-04-20", package: "Bulk", greenLeaf: 5100, production: 765, sold: 810, sales: 170100, stock: 786, utilization: 80 },
+            { date: "2026-04-21", package: "100g", greenLeaf: 4850, production: 728, sold: 770, sales: 246400, stock: 744, utilization: 75 },
+            { date: "2026-04-22", package: "250g", greenLeaf: 4950, production: 743, sold: 785, sales: 235500, stock: 702, utilization: 77 },
+            { date: "2026-04-23", package: "500g", greenLeaf: 5200, production: 780, sold: 800, sales: 228000, stock: 682, utilization: 82 },
+            { date: "2026-04-24", package: "1kg", greenLeaf: 5450, production: 818, sold: 835, sales: 217100, stock: 665, utilization: 87 },
+            { date: "2026-04-25", package: "Bulk", greenLeaf: 5000, production: 750, sold: 790, sales: 165900, stock: 625, utilization: 78 },
+            { date: "2026-04-26", package: "100g", greenLeaf: 4700, production: 705, sold: 740, sales: 236800, stock: 590, utilization: 72 },
+            { date: "2026-04-27", package: "250g", greenLeaf: 5050, production: 758, sold: 765, sales: 229500, stock: 583, utilization: 79 },
+            { date: "2026-04-28", package: "500g", greenLeaf: 5300, production: 795, sold: 800, sales: 228000, stock: 578, utilization: 84 },
+            { date: "2026-04-29", package: "1kg", greenLeaf: 5200, production: 780, sold: 780, sales: 202800, stock: 578, utilization: 82 }
+        ];
+
+        const packageColors = {
+            "100g": "#66d17a",
+            "250g": "#f2b84b",
+            "500g": "#5aa7ff",
+            "1kg": "#ec6f66",
+            "Bulk": "#a685ff"
+        };
+
+        const currency = new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+        });
+
+        const formatDate = (value) => new Intl.DateTimeFormat("en-IN", {
+            day: "2-digit",
+            month: "short"
+        }).format(new Date(value));
+
+        function getFilteredRecords() {
+            const days = Number(document.getElementById("dateRange").value);
+            const packageValue = document.getElementById("packageFilter").value;
+            const sliced = dailyRecords.slice(-days);
+            return packageValue === "All" ? sliced : sliced.filter((record) => record.package === packageValue);
+        }
+
+        function sum(records, key) {
+            return records.reduce((total, record) => total + record[key], 0);
+        }
+
+        function updateKpis(records) {
+            const latest = records[records.length - 1] || dailyRecords[dailyRecords.length - 1];
+            const selectedProduction = sum(records, "production");
+            const selectedSold = sum(records, "sold");
+            const selectedSales = sum(records, "sales");
+            const utilization = records.length ? Math.round(sum(records, "utilization") / records.length) : latest.utilization;
+            const selectedBalance = selectedProduction ? Math.round((selectedSold / selectedProduction) * 100) : 0;
+            const demandStatus = selectedBalance > 103 ? "Stock used" : selectedBalance < 90 ? "Surplus" : "Balanced";
+            const rangeLabel = document.getElementById("dateRange").selectedOptions[0].textContent.toLowerCase();
+            const packageValue = document.getElementById("packageFilter").value;
+            const packageLabel = packageValue === "All" ? "all packages" : packageValue;
+            const caption = `${rangeLabel}, ${packageLabel}`;
+
+            document.getElementById("totalProduction").textContent = `${selectedProduction.toLocaleString("en-IN")} kg`;
+            document.getElementById("totalSales").textContent = currency.format(selectedSales);
+            document.getElementById("quantitySold").textContent = `${selectedSold.toLocaleString("en-IN")} kg`;
+            document.getElementById("currentStock").textContent = `${latest.stock.toLocaleString("en-IN")} kg`;
+            document.getElementById("machineUtilization").textContent = `${utilization}%`;
+            document.getElementById("productionCaption").textContent = caption;
+            document.getElementById("salesCaption").textContent = caption;
+            document.getElementById("soldCaption").textContent = caption;
+            document.getElementById("utilizationCaption").textContent = `${caption} average`;
+            document.getElementById("balanceScore").textContent = demandStatus;
+            document.getElementById("balanceText").textContent = selectedBalance > 103
+                ? "Sales exceeded production in this range, using available stock."
+                : selectedBalance < 90
+                    ? "Production is ahead of sales. Review excess stock risk."
+                    : "Production is closely aligned with current demand.";
+        }
+
+        function renderBarChart(records) {
+            const target = document.getElementById("productionSalesChart");
+            const recent = records;
+            const maxValue = Math.max(...recent.flatMap((record) => [record.production, record.sold]), 1);
+
+            target.innerHTML = recent.map((record) => `
+                <div class="bar-row">
+                    <span>${formatDate(record.date)}</span>
+                    <div class="bar-track">
+                        <i class="bar production" style="width:${(record.production / maxValue) * 100}%"></i>
+                        <i class="bar sales" style="width:${(record.sold / maxValue) * 100}%"></i>
+                    </div>
+                    <strong>${record.production} / ${record.sold} kg</strong>
+                </div>
+            `).join("") || `<p class="empty-state">No matching records for this filter.</p>`;
+        }
+
+        function renderLineChart(id, records, key, color) {
+            const svg = document.getElementById(id);
+            const recent = records;
+            if (!recent.length) {
+                svg.innerHTML = `<text x="110" y="95" class="svg-empty">No data available</text>`;
+                return;
+            }
+
+            const values = recent.map((record) => record[key]);
+            const min = Math.min(...values);
+            const max = Math.max(...values);
+            const range = Math.max(max - min, 1);
+            const points = values.map((value, index) => {
+                const x = 28 + (index * (304 / Math.max(values.length - 1, 1)));
+                const y = 155 - ((value - min) / range) * 115;
+                return `${x},${y}`;
+            }).join(" ");
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="${id}Fill" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0%" stop-color="${color}" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <polyline points="28,170 ${points} 332,170" fill="url(#${id}Fill)" stroke="none"></polyline>
+                <polyline points="${points}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                ${recent.map((record, index) => {
+                    const [x, y] = points.split(" ")[index].split(",");
+                    return `<circle cx="${x}" cy="${y}" r="5" fill="${color}"><title>${formatDate(record.date)}: ${record[key]}</title></circle>`;
+                }).join("")}
+                <text x="28" y="182">${formatDate(recent[0].date)}</text>
+                <text x="288" y="182">${formatDate(recent[recent.length - 1].date)}</text>
+            `;
+        }
+
+        function renderPackageDonut(records) {
+            const totals = Object.keys(packageColors).map((packageName) => ({
+                package: packageName,
+                value: sum(records.filter((record) => record.package === packageName), "sales")
+            })).filter((item) => item.value > 0);
+
+            const total = totals.reduce((acc, item) => acc + item.value, 0);
+            let start = 0;
+            const gradient = totals.map((item) => {
+                const size = (item.value / Math.max(total, 1)) * 100;
+                const segment = `${packageColors[item.package]} ${start}% ${start + size}%`;
+                start += size;
+                return segment;
+            }).join(", ");
+
+            const top = totals.sort((a, b) => b.value - a.value)[0];
+            document.getElementById("packageDonut").style.background = total
+                ? `conic-gradient(${gradient})`
+                : "rgba(255,255,255,0.08)";
+            document.getElementById("topPackage").textContent = top ? `${top.package} leads` : "No package";
+            document.getElementById("packageLegend").innerHTML = totals.map((item) => `
+                <span><i style="background:${packageColors[item.package]}"></i>${item.package}: ${currency.format(item.value)}</span>
+            `).join("") || `<span>No package data for this filter</span>`;
+        }
+
+        function renderAlerts(records) {
+            const latest = records[records.length - 1] || dailyRecords[dailyRecords.length - 1];
+            const alerts = [];
+            const demandGap = sum(records, "sold") - sum(records, "production");
+
+            if (latest.stock < 500) {
+                alerts.push({ type: "danger", title: "Low stock alert", copy: `${latest.stock} kg available. Replenishment planning is required.` });
+            }
+            if (latest.stock > 1100) {
+                alerts.push({ type: "warning", title: "Excess stock alert", copy: `${latest.stock} kg in stock. Consider reducing production or pushing sales.` });
+            }
+            if (demandGap > 200) {
+                alerts.push({ type: "danger", title: "Demand above production", copy: `Sales exceeded production by ${demandGap.toLocaleString("en-IN")} kg in the selected period.` });
+            }
+            if (alerts.length === 0) {
+                alerts.push({ type: "safe", title: "Stock position healthy", copy: "No low-stock or excess-stock risk detected for the selected view." });
+            }
+
+            document.getElementById("alertsList").innerHTML = alerts.map((alert) => `
+                <div class="alert ${alert.type}">
+                    <strong>${alert.title}</strong>
+                    <p>${alert.copy}</p>
+                </div>
+            `).join("");
+        }
+
+        function renderRecords(records) {
+            document.getElementById("recordCount").textContent = `${records.length} records`;
+            document.getElementById("recordsBody").innerHTML = records.map((record) => {
+                const status = record.stock < 500 ? "Low stock" : record.stock > 1100 ? "Excess stock" : "Balanced";
+                return `
+                    <tr>
+                        <td>${formatDate(record.date)}</td>
+                        <td><span class="package-pill" style="--pill:${packageColors[record.package]}">${record.package}</span></td>
+                        <td>${record.greenLeaf.toLocaleString("en-IN")}</td>
+                        <td>${record.production.toLocaleString("en-IN")}</td>
+                        <td>${record.sold.toLocaleString("en-IN")}</td>
+                        <td>${currency.format(record.sales)}</td>
+                        <td>${record.stock.toLocaleString("en-IN")}</td>
+                        <td>${record.utilization}%</td>
+                        <td><span class="status ${status.toLowerCase().replace(" ", "-")}">${status}</span></td>
+                    </tr>
+                `;
+            }).join("") || `<tr><td colspan="9">No records match the selected filters.</td></tr>`;
+        }
+
+        function renderDashboard() {
+            const records = getFilteredRecords();
+            updateKpis(records);
+            renderBarChart(records);
+            renderLineChart("productionTrend", records, "production", "#66d17a");
+            renderLineChart("salesTrend", records, "sales", "#f2b84b");
+            renderPackageDonut(records);
+            renderAlerts(records);
+            renderRecords(records);
+        }
+
+        document.getElementById("dateRange").addEventListener("change", renderDashboard);
+        document.getElementById("packageFilter").addEventListener("change", renderDashboard);
+        renderDashboard();
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navOverlay = document.querySelector(".nav-overlay");
+        const navLinks = document.querySelectorAll(".sidebar nav a");
+
+        function isMobileMenu() {
+            return window.matchMedia("(max-width: 1240px)").matches;
+        }
+
+        function setMenuState(isOpen) {
+            document.body.classList.toggle("nav-open", isOpen);
+            const isExpanded = isMobileMenu() ? isOpen : !isOpen;
+            menuToggle.setAttribute("aria-expanded", String(isExpanded));
+            menuToggle.setAttribute("aria-label", isOpen ? "Show navigation menu" : "Hide navigation menu");
+            navOverlay.setAttribute("aria-hidden", String(!isOpen));
+        }
+
+        function syncMenuState() {
+            const isCollapsed = document.body.classList.contains("nav-open");
+            const isExpanded = isMobileMenu() ? isCollapsed : !isCollapsed;
+            menuToggle.setAttribute("aria-expanded", String(isExpanded));
+            menuToggle.setAttribute("aria-label", isCollapsed ? "Show navigation menu" : "Hide navigation menu");
+        }
+
+        menuToggle.addEventListener("click", () => {
+            setMenuState(!document.body.classList.contains("nav-open"));
+        });
+
+        navOverlay.addEventListener("click", () => setMenuState(false));
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                if (isMobileMenu()) {
+                    setMenuState(false);
+                }
+            });
+        });
+        window.addEventListener("resize", syncMenuState);
+        syncMenuState();
+    </script>
+</body>
+</html>
